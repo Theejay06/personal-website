@@ -1,6 +1,6 @@
 # Theejay Tagama — personal portfolio
 
-A single-page React + TypeScript portfolio with Vite, Tailwind CSS v4, Motion, and Lucide. DM Serif Display and Inter are bundled locally through Fontsource; the page makes no font CDN requests.
+A single-page React + TypeScript portfolio with Vite, Tailwind CSS v4, Motion, and Lucide. Inter is bundled locally through Fontsource and headings use the system font stack, so the page makes no font CDN requests.
 
 ## Local development
 
@@ -13,10 +13,10 @@ Open the localhost URL printed by Vite. Pushing to `main` triggers the GitHub Ac
 
 ## Content to replace
 
-- `src/data/profile.ts`: GitHub, LinkedIn, and email are populated from the supplied resume. The original portrait is `public/images/theejay-tagama.png`; the active transparent portrait with extended shoulders is `public/images/theejay-tagama-cutout.png`.
+- `src/data/profile.ts`: GitHub, LinkedIn, and email are populated from the supplied resume. The active transparent portrait is `public/images/theejay-tagama-cutout.webp`.
 - `src/data/projects.ts`: VerifAI and Personal Page have supplied live URLs; Personal Page also links to its GitHub repository. Both projects use locally saved screenshots of their live homepages. Add the VerifAI repository URL when available.
-- `src/data/certificates.ts`: five supplied certificates with dates, issuers, participation/appreciation/membership categories, and contextual descriptions. Original documents and faithful PDF previews are in `public/certificates/`. The modal links to each original; this is not a claim of external credential verification. An empty array still displays a clearly labeled placeholder.
-- Put project images in `public/images/` and reference them as `/images/filename.webp`. Project screenshots are stored as `public/images/verifai-preview.png` and `public/images/personal-page-preview.png`. The portrait background and cropped shoulders were edited at the owner's request; certificate artwork is unaltered.
+- `src/data/certificates.ts`: seven certificates, newest first, with dates, issuers, participation/appreciation/membership categories, and contextual descriptions. Original PDFs and WebP previews are in `public/certificates/`; CodeChum entries link to the issuer's own credential page. The modal links to each original; this is not a claim of external credential verification. An empty array still displays a clearly labeled placeholder.
+- Put project images in `public/images/` and reference them as `/images/filename.webp`. Project screenshots are stored as `public/images/verifai-preview.webp` and `public/images/personal-page-preview.webp`. The portrait background and cropped shoulders were edited at the owner's request; certificate artwork is unaltered.
 - `src/data/skills.ts`: edit skill categories and items.
 
 ## Structure
@@ -40,7 +40,7 @@ Implementation references: [Tailwind Vite integration](https://tailwindcss.com/d
 
 ## Portfolio maintenance
 
-Project status and roles are intentionally visible. The Canvas workflow runs locally, and CodeBreak is in development; neither is presented as a public live demo. Add authentic CodeBreak screenshots only after the team approves sharing them. Source links are shown only for repositories that have been verified and are intended to be public. Social metadata uses the existing portrait; replace it with a dedicated 1200×630 social card when available. A custom domain is optional and should only be configured after ownership and DNS are confirmed.
+Project status and roles are intentionally visible. The Canvas workflow runs locally, and CodeBreak is in development; neither is presented as a public live demo. Add authentic CodeBreak screenshots only after the team approves sharing them. Source links are shown only for repositories that have been verified and are intended to be public. Social metadata uses `public/images/social-card.jpg` (1200×630). `public/sitemap.xml` can be submitted in Google Search Console. A custom domain is optional and should only be configured after ownership and DNS are confirmed.
 
 ## Engineering evidence
 
