@@ -59,7 +59,7 @@ export const projects: Project[] = [
     role: 'Developer',
     engineering: ['Frontend: HTML, CSS and JavaScript', 'Information architecture: organized educational content across the site', 'Verification: public live website available to explore'],
     url: 'https://verif-ai-website-brown.vercel.app/',
-    image: `${import.meta.env.BASE_URL}images/verifai-preview.png`,
+    image: `${import.meta.env.BASE_URL}images/verifai-preview.webp`,
     imageAlt: 'VerifAI homepage with the heading Can You Tell What’s Real? and links to AI media literacy topics.',
   },
   {
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     technologies: ['HTML', 'CSS'],
     url: 'https://theejay06.github.io/PersonalPage/',
     github: 'https://github.com/Theejay06/PersonalPage',
-    image: `${import.meta.env.BASE_URL}images/personal-page-preview.png`,
+    image: `${import.meta.env.BASE_URL}images/personal-page-preview.webp`,
     imageAlt: 'Personal Page homepage with Theejay Tagama’s name over a travel photograph and navigation to biography, galleries, and interests.',
   },
 ]

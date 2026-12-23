@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
@@ -33,6 +34,8 @@ test('mobile navigation keyboard, dismissal and active section', async ({ page }
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
+  // Wait for React to render before pressing Tab; otherwise the key can land before the skip link exists.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
   const toggle = page.getByRole('button', { name: 'Open navigation' })
@@ -108,7 +111,10 @@ test('reduced motion disables movement and reveals content', async ({ page }) =>
 test('supplied certificates load with original documents and membership metadata', async ({ page }) => {
   await page.goto('/')
   const cards = page.locator('.certificate-card')
-  await expect(cards).toHaveCount(5)
+  // Count comes from the data file so adding a certificate never breaks this test.
+  const expected = (readFileSync('src/data/certificates.ts', 'utf8').match(/^\s+id: '/gm) ?? []).length
+  expect(expected).toBeGreaterThan(0)
+  await expect(cards).toHaveCount(expected)
   for (const card of await cards.all()) {
     await card.click()
     const modal = page.getByRole('dialog')
@@ -116,9 +122,11 @@ test('supplied certificates load with original documents and membership metadata
     const image = modal.locator('img')
     await expect(image).toBeVisible()
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
-    const original = await modal.getByRole('link', { name: 'View original certificate' }).getAttribute('href')
-    expect(original).toBeTruthy()
-    expect((await page.request.get(original!)).ok()).toBe(true)
+    const link = await modal.getByRole('link', { name: /^View (original certificate|credential)/ }).first().getAttribute('href')
+    expect(link).toBeTruthy()
+    // Local documents must exist; third-party credential pages are only checked for shape so CI never depends on another site.
+    if (link!.startsWith('http')) expect(link).toMatch(/^https:\/\//)
+    else expect((await page.request.get(link!)).ok()).toBe(true)
     await page.keyboard.press('Escape')
     await expect(card).toBeFocused()
   }
@@ -129,7 +137,7 @@ test('supplied certificates load with original documents and membership metadata
 test('edited portrait loads with genuine transparency', async ({ page }) => {
   await page.goto('/')
   const portrait = page.getByRole('img', { name: 'Portrait of Theejay Tagama', exact: true })
-  await expect(portrait).toHaveAttribute('src', /\/images\/theejay-tagama-cutout\.png$/)
+  await expect(portrait).toHaveAttribute('src', /\/images\/theejay-tagama-cutout\.webp$/)
   await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
   const alpha = await portrait.evaluate((img: HTMLImageElement) => {
     const canvas = document.createElement('canvas')

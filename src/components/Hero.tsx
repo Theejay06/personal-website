@@ -42,7 +42,7 @@ function BinaryPortrait({ src }: { src: string }) {
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
       sampleData = null
     }
-    const observer = new ResizeObserver(resize)
+    const observer = new ResizeObserver(() => { resize(); resume() })
     observer.observe(canvas)
     resize()
 
@@ -51,19 +51,21 @@ function BinaryPortrait({ src }: { src: string }) {
       pointerX = (event.clientX - bounds.left) / bounds.width
       pointerY = (event.clientY - bounds.top) / bounds.height
     }
-    const enter = () => { hovering = true }
-    const leave = () => { hovering = false }
+    // The portrait is drawn once when idle; the animation loop only runs while hovering or while particles are alive.
+    const enter = () => { hovering = true; resume() }
+    const leave = () => { hovering = false; resume() }
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerenter', enter)
     canvas.addEventListener('pointerleave', leave)
 
     const draw = (time: number) => {
-      if (!visible || document.hidden || disposed) { frame = 0; return }
+      frame = 0
+      if (!visible || document.hidden || disposed) return
       if (!width || !height || !image.complete) { frame = requestAnimationFrame(draw); return }
       const dt = Math.min((time - last) / 16.67 || 1, 2)
       last = time
       context.clearRect(0, 0, width, height)
-      const side = Math.min(width, height) * 0.72
+      const side = Math.min(width, height) * 0.82
       const left = (width - side) / 2
       const top = (height - side) / 2
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -73,10 +75,11 @@ function BinaryPortrait({ src }: { src: string }) {
         sample.width = sampleSize
         sample.height = sampleSize
         sampleContext.clearRect(0, 0, sampleSize, sampleSize)
-        const scale = Math.min(sampleSize / image.naturalWidth, sampleSize / image.naturalHeight)
+        // Zoom in on head and shoulders so facial features get enough glyphs to read; the lower shirt is cropped.
+        const scale = Math.min(sampleSize / image.naturalWidth, sampleSize / image.naturalHeight) * 1.3
         const drawWidth = image.naturalWidth * scale
         const drawHeight = image.naturalHeight * scale
-        sampleContext.drawImage(image, (sampleSize - drawWidth) / 2, sampleSize - drawHeight, drawWidth, drawHeight)
+        sampleContext.drawImage(image, (sampleSize - drawWidth) / 2, sampleSize * 0.03 - drawHeight * 0.055, drawWidth, drawHeight)
         sampleData = sampleContext.getImageData(0, 0, sampleSize, sampleSize).data
       }
       const data = sampleData
@@ -87,10 +90,10 @@ function BinaryPortrait({ src }: { src: string }) {
       context.fillStyle = glow
       context.fillRect(0, 0, width, height)
 
-      const step = Math.max(7, Math.round(side / 58))
+      const step = Math.max(5, Math.round(side / 76))
       context.textAlign = 'center'
       context.textBaseline = 'middle'
-      context.font = `600 ${Math.max(7, step - 1)}px ui-monospace, SFMono-Regular, Menlo, monospace`
+      context.font = `600 ${Math.max(5, step)}px ui-monospace, SFMono-Regular, Menlo, monospace`
       for (let y = step / 2; y < side; y += step) {
         for (let x = step / 2; x < side; x += step) {
           const sx = Math.min(sampleSize - 1, Math.floor(x / side * sampleSize))
@@ -102,7 +105,9 @@ function BinaryPortrait({ src }: { src: string }) {
           const dx = left + x - pointerX * width
           const dy = top + y - pointerY * height
           const near = hovering ? Math.max(0, 1 - Math.hypot(dx, dy) / 115) : 0
-          const opacity = Math.min(.92, .12 + light * .55 + near * .3) * alpha
+          // Dark ink on a light page: darker pixels (hair, eyes, shadows) get more ink, so the face reads as a portrait.
+          const ink = Math.min(1, Math.max(.04, (.86 - light) * 1.55))
+          const opacity = Math.min(.95, ink + near * .25) * alpha
           context.fillStyle = near > .2 ? `rgba(90,200,250,${opacity})` : `rgba(24,25,28,${opacity})`
           context.fillText(((Math.floor(x / step) + Math.floor(y / step)) % 2 ? '1' : '0'), left + x, top + y)
           if (hovering && !reduced && Math.random() < .00075 + near * .0018) {
@@ -125,7 +130,7 @@ function BinaryPortrait({ src }: { src: string }) {
         context.fillStyle = pixel.blue ? `rgba(0,113,227,${pixel.life})` : `rgba(25,25,28,${pixel.life * .78})`
         context.fillRect(pixel.x, pixel.y, pixel.size, pixel.size)
       }
-      frame = requestAnimationFrame(draw)
+      if (hovering || pixels.length > 0) frame = requestAnimationFrame(draw)
     }
     const resume = () => { if (visible && !document.hidden && image.complete && !disposed && !frame) frame = requestAnimationFrame(draw) }
     const intersection = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? false; if (visible) resume(); else { cancelAnimationFrame(frame); frame = 0 } }, { threshold: 0.01 })
@@ -155,7 +160,7 @@ export default function Hero() {
   return <section id="home" aria-labelledby="hero-title" className="hero container">
     <div className="hero-grid">
       <div className="hero-copy">
-        <motion.p {...entry(0)} className="eyebrow intro-label"><span aria-hidden="true" />A PERSONAL PORTFOLIO</motion.p>
+        
         <motion.h1 {...entry(0.08)} id="hero-title">Theejay<br />Tagama<span className="accent">.</span></motion.h1>
         <motion.p {...entry(0.16)} className="hero-role">Computer Science Student<br /><span>Building software that solves real problems</span></motion.p>
         <motion.p {...entry(0.24)} className="hero-description">I build practical applications, explore algorithms, and turn ideas into working systems—from academic automation workflows to interactive Python learning experiences.</motion.p>
@@ -167,6 +172,6 @@ export default function Hero() {
         <figcaption><span>THEEJAY TAGAMA</span><span>SOFTWARE · AI · AUTOMATION</span></figcaption>
       </motion.figure>
     </div>
-    <div className="hero-bottom"><span className="eyebrow">LEARNING. BUILDING. EXPLORING.</span><a href="#work" className="scroll-link">Scroll to explore <ArrowDown size={15} aria-hidden="true" /></a></div>
+    <div className="hero-bottom"><span /><a href="#work" className="scroll-link">Scroll to explore <ArrowDown size={15} aria-hidden="true" /></a></div>
   </section>
 }
