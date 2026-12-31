@@ -165,13 +165,12 @@ export default function Hero() {
         <motion.p {...entry(0.16)} className="hero-role">Computer Science Student<br /><span>Building software that solves real problems</span></motion.p>
         <motion.p {...entry(0.24)} className="hero-description">I build practical applications, explore algorithms, and turn ideas into working systems—from academic automation workflows to interactive Python learning experiences.</motion.p>
         <motion.div {...entry(0.32)} className="hero-actions"><a href="#work" className="button">View my work <ArrowRight size={17} /></a><a href="#contact" className="text-link">Get in touch <ArrowRight size={17} /></a></motion.div>
-        <motion.div {...entry(0.4)}><SocialLinks /><a className="text-link resume-link" href={`${import.meta.env.BASE_URL}documents/theejay-tagama-resume.pdf`} download>Download resume <ArrowDown size={15} aria-hidden="true" /></a></motion.div>
+        <motion.div {...entry(0.4)} className="hero-links"><SocialLinks /><a className="text-link resume-link" href={`${import.meta.env.BASE_URL}documents/theejay-tagama-resume.pdf`} download>Download resume <ArrowDown size={15} aria-hidden="true" /></a></motion.div>
       </div>
       <motion.figure {...entry(0.4)} className="portrait">
         {profile.portrait ? <BinaryPortrait src={profile.portrait} /> : <div className="portrait-placeholder"><span className="eyebrow portrait-top">THE PERSON BEHIND THE WORK</span><span className="portrait-monogram" aria-hidden="true">Tt<span>.</span></span><div className="portrait-note"><span className="small-line" aria-hidden="true" /><p>Portrait coming soon<span>A space for my photograph.</span></p></div></div>}
         <figcaption><span>THEEJAY TAGAMA</span><span>SOFTWARE · AI · AUTOMATION</span></figcaption>
       </motion.figure>
     </div>
-    <div className="hero-bottom"><span /><a href="#work" className="scroll-link">Scroll to explore <ArrowDown size={15} aria-hidden="true" /></a></div>
   </section>
 }
