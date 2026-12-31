@@ -43,7 +43,7 @@ export default function Navbar() {
 
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <div className="container header-inner">
-      <a href="#home" className="wordmark" onClick={() => setOpen(false)}>Theejay Tagama<span aria-hidden="true">.</span></a>
+      <a href="#home" className="wordmark" onClick={() => setOpen(false)}>THEEJAY TAGAMA<span aria-hidden="true">.</span></a>
       <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       <nav id="main-navigation" aria-label="Main navigation" className={open ? 'main-nav is-open' : 'main-nav'} ref={nav} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggle.current) setOpen(false) }}>
         {navigation.map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}

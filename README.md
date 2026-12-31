@@ -1,6 +1,6 @@
 # Theejay Tagama — personal portfolio
 
-A single-page React + TypeScript portfolio with Vite, Tailwind CSS v4, Motion, and Lucide. Inter (body) and Bricolage Grotesque (headings) are bundled locally through Fontsource, so the page makes no font CDN requests. The design is a workflow canvas: a dot grid, a coral wire linking each section, and outlined nodes for projects, education and contact. Design tokens live at the top of `src/index.css`.
+A single-page React + TypeScript portfolio with Vite, Tailwind CSS v4, Motion, and Lucide. Inter is bundled locally through Fontsource and headings use the system font stack, so the page makes no font CDN requests.
 
 ## Local development
 
