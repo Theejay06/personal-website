@@ -85,8 +85,8 @@ function BinaryPortrait({ src }: { src: string }) {
       const data = sampleData
 
       const glow = context.createRadialGradient(width * .48, height * .5, 0, width * .48, height * .5, side * .7)
-      glow.addColorStop(0, 'rgba(0,113,227,.13)')
-      glow.addColorStop(1, 'rgba(0,113,227,0)')
+      glow.addColorStop(0, 'rgba(242,84,91,.10)')
+      glow.addColorStop(1, 'rgba(242,84,91,0)')
       context.fillStyle = glow
       context.fillRect(0, 0, width, height)
 
@@ -108,7 +108,7 @@ function BinaryPortrait({ src }: { src: string }) {
           // Dark ink on a light page: darker pixels (hair, eyes, shadows) get more ink, so the face reads as a portrait.
           const ink = Math.min(1, Math.max(.04, (.86 - light) * 1.55))
           const opacity = Math.min(.95, ink + near * .25) * alpha
-          context.fillStyle = near > .2 ? `rgba(90,200,250,${opacity})` : `rgba(24,25,28,${opacity})`
+          context.fillStyle = near > .2 ? `rgba(242,84,91,${opacity})` : `rgba(20,23,28,${opacity})`
           context.fillText(((Math.floor(x / step) + Math.floor(y / step)) % 2 ? '1' : '0'), left + x, top + y)
           if (hovering && !reduced && Math.random() < .00075 + near * .0018) {
             pixels.push({ x: left + x, y: top + y, vx: 1.2 + Math.random() * 2.8, vy: -1.8 + Math.random() * 2.4, life: 1, size: 2 + Math.random() * 6, blue: near > .25 })
@@ -127,7 +127,7 @@ function BinaryPortrait({ src }: { src: string }) {
         pixel.vy -= .012 * dt
         pixel.life -= .014 * dt
         if (pixel.life <= 0) { pixels.splice(i, 1); continue }
-        context.fillStyle = pixel.blue ? `rgba(0,113,227,${pixel.life})` : `rgba(25,25,28,${pixel.life * .78})`
+        context.fillStyle = pixel.blue ? `rgba(242,84,91,${pixel.life})` : `rgba(20,23,28,${pixel.life * .78})`
         context.fillRect(pixel.x, pixel.y, pixel.size, pixel.size)
       }
       if (hovering || pixels.length > 0) frame = requestAnimationFrame(draw)
@@ -151,7 +151,7 @@ function BinaryPortrait({ src }: { src: string }) {
     }
   }, [src])
 
-  return <div className="binary-portrait"><canvas ref={canvasRef} aria-hidden="true" /><img className="portrait-source" src={src} alt="Portrait of Theejay Tagama" fetchPriority="high" /><span className="portrait-status" aria-hidden="true"><i /> BINARY PORTRAIT / INTERACTIVE</span></div>
+  return <div className="binary-portrait"><canvas ref={canvasRef} aria-hidden="true" /><img className="portrait-source" src={src} alt="Portrait of Theejay Tagama" fetchPriority="high" /><span className="portrait-status" aria-hidden="true"><i />Hover to interact</span></div>
 }
 
 export default function Hero() {
@@ -160,7 +160,6 @@ export default function Hero() {
   return <section id="home" aria-labelledby="hero-title" className="hero container">
     <div className="hero-grid">
       <div className="hero-copy">
-        
         <motion.h1 {...entry(0.08)} id="hero-title">Theejay<br />Tagama<span className="accent">.</span></motion.h1>
         <motion.p {...entry(0.16)} className="hero-role">Computer Science Student<br /><span>Building software that solves real problems</span></motion.p>
         <motion.p {...entry(0.24)} className="hero-description">I build practical applications, explore algorithms, and turn ideas into working systems—from academic automation workflows to interactive Python learning experiences.</motion.p>
@@ -168,10 +167,8 @@ export default function Hero() {
         <motion.div {...entry(0.4)}><SocialLinks /><a className="text-link resume-link" href={`${import.meta.env.BASE_URL}documents/theejay-tagama-resume.pdf`} download>Download resume <ArrowDown size={15} aria-hidden="true" /></a></motion.div>
       </div>
       <motion.figure {...entry(0.4)} className="portrait">
-        {profile.portrait ? <BinaryPortrait src={profile.portrait} /> : <div className="portrait-placeholder"><span className="eyebrow portrait-top">THE PERSON BEHIND THE WORK</span><span className="portrait-monogram" aria-hidden="true">Tt<span>.</span></span><div className="portrait-note"><span className="small-line" aria-hidden="true" /><p>Portrait coming soon<span>A space for my photograph.</span></p></div></div>}
-        <figcaption><span>THEEJAY TAGAMA</span><span>SOFTWARE · AI · AUTOMATION</span></figcaption>
+        {profile.portrait ? <BinaryPortrait src={profile.portrait} /> : <div className="portrait-placeholder"><span className="portrait-monogram" aria-hidden="true">Tt<span>.</span></span><div className="portrait-note"><span className="small-line" aria-hidden="true" /><p>Portrait coming soon<span>A space for my photograph.</span></p></div></div>}
       </motion.figure>
     </div>
-    <div className="hero-bottom"><span /><a href="#work" className="scroll-link">Scroll to explore <ArrowDown size={15} aria-hidden="true" /></a></div>
   </section>
 }
